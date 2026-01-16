@@ -1,12 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const reservasController = require('../controllers/reservasController');
+const controller = require('../controllers/reserva.controller');
 
-// Rutas CRUD
-router.post('/', reservasController.crearReserva);
-router.get('/', reservasController.obtenerReservas);
-router.get('/:id', reservasController.obtenerReservaPorId);
-router.put('/:id', reservasController.actualizarReserva);
-router.delete('/:id', reservasController.eliminarReserva);
+router.post('/', controller.createReserva);
+router.get('/', controller.getReservas);
+router.get('/:id', controller.getReservaById);
+router.put('/:id', controller.updateReserva);
+router.delete('/:id', controller.deleteReserva);
 
 module.exports = router;

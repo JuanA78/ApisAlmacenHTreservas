@@ -6,8 +6,9 @@ const bodyParser = require('body-parser');
 
 // Importar rutas
 const reservasRoutes = require('./routes/reservas');
-const rutasRoutes = require('./routes/Ruta');
 const vehiculosRoutes = require('./routes/Vehiculo');
+const conductoresRoutes = require('./routes/conductores')
+const contactosRoutes = require('./routes/contactos')
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -35,9 +36,11 @@ mongoose.connect(MONGODB_URI, {
 .catch(err => console.error('❌ Error MongoDB:', err));
 
 // 🚏 Rutas de la API
-app.use('/api/reservas', reservasRoutes);
-app.use('/api/rutas', rutasRoutes);
 app.use('/api/vehiculos', vehiculosRoutes);
+app.use('/api/conductores', conductoresRoutes);
+app.use('/api/contactos', contactosRoutes);
+app.use('/api/reservas', reservasRoutes);
+
 
 // 🚀 Servidor
 app.listen(PORT, () => {

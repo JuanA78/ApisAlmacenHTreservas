@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const vehiculosController = require('../controllers/vehiculosController');
+const controller = require('../controllers/vehiculo.controller');
 
-router.post('/', vehiculosController.crearVehiculo);
-router.get('/', vehiculosController.obtenerVehiculos);
-router.get('/:id', vehiculosController.obtenerVehiculoPorId);
-router.put('/:id', vehiculosController.actualizarVehiculo);
-router.delete('/:id', vehiculosController.eliminarVehiculo);
+router.post('/', controller.createVehiculo);
+router.get('/', controller.getVehiculos);
+router.get('/:id', controller.getVehiculoById);
+router.put('/:id', controller.updateVehiculo);
+router.delete('/:id', controller.deleteVehiculo);
 
 module.exports = router;
